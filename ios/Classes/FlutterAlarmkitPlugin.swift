@@ -280,14 +280,48 @@ public class FlutterAlarmkitPlugin: NSObject, FlutterPlugin {
     let label = parseLabel(from: args)
     let date = Date(timeIntervalSince1970: timestampMs / 1000)
 
+    // Secondary button is optional. If label is provided, we create the button.
+    // If not, we leave it nil.
+    let secondaryButtonLabel = args["secondaryButtonLabel"] as? String
+    let secondaryButtonIcon = args["secondaryButtonIcon"] as? String
+    let behaviorStr = args["secondaryButtonBehavior"] as? String
+
+    let secondaryButton: AlarmButton? = secondaryButtonLabel.map {
+        AlarmButton(
+            text: LocalizedStringResource(stringLiteral: $0),
+            textColor: .white,
+            systemImageName: secondaryButtonIcon ?? "repeat.circle"
+        )
+    }
+
+    let secondaryButtonBehavior: AlarmPresentation.Alert.SecondaryButtonBehavior? = {
+        guard secondaryButton != nil else { return nil }
+        return behaviorStr == "custom" ? .custom : .countdown
+    }()
+
     let alertContent = AlarmPresentation.Alert(
       title: LocalizedStringResource(stringLiteral: label),
-      stopButton: AlarmButton(text: "Stop", textColor: .white, systemImageName: "stop.circle")
+      stopButton: AlarmButton(text: "Stop", textColor: .white, systemImageName: "stop.circle"),
+      secondaryButton: secondaryButton,
+      secondaryButtonBehavior: secondaryButtonBehavior
     )
+
+    let countdownTitle = args["countdownTitle"] as? String ?? "Next alert in"
+    let countdownContent = AlarmPresentation.Countdown(
+      title: LocalizedStringResource(stringLiteral: countdownTitle),
+    )
+
+    let countdownDuration: Alarm.CountdownDuration? = {
+        guard secondaryButton != nil else { return nil }
+        let seconds = args["countdownDurationInSeconds"] as? Int ?? 5 * 60
+        return Alarm.CountdownDuration(preAlert: nil, postAlert: TimeInterval(seconds))
+    }()
 
     let tintColor = parseTintColor(from: args)
 
-    let presentation = AlarmPresentation(alert: alertContent)
+    let presentation = secondaryButton != nil
+      ? AlarmPresentation(alert: alertContent, countdown: countdownContent)
+      : AlarmPresentation(alert: alertContent)
 
     let attributes = AlarmAttributes<NeverMetadata>(
       presentation: presentation,
@@ -296,6 +330,7 @@ public class FlutterAlarmkitPlugin: NSObject, FlutterPlugin {
 
     let soundPath = parseSoundPath(from: args)
     let alarmConfiguration = AlarmManager.AlarmConfiguration<NeverMetadata>(
+        countdownDuration: countdownDuration,
         schedule: .fixed(date),
         attributes: attributes,
         sound: resolveSoundAsset(soundPath),

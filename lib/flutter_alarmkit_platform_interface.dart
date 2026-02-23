@@ -46,6 +46,12 @@ abstract class FlutterAlarmkitPlatform extends PlatformInterface {
     String? label,
     String? tintColor,
     String? soundPath,
+    String? secondaryButtonLabel,
+    String? secondaryButtonTextColor,
+    String? secondaryButtonIcon,
+    String? secondaryButtonBehavior,
+    int? countdownDurationInSeconds,
+    String? countdownTitle,
   }) {
     throw UnimplementedError(
       'scheduleOneShotAlarm() has not been implemented.',

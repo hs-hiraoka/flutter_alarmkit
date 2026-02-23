@@ -94,6 +94,38 @@ class FlutterAlarmkit {
   /// afconvert -f caff -d LEI16 input.mp3 output.caf
   /// ```
   ///
+  /// Secondary Button (e.g., Snooze)
+  ///
+  /// If [secondaryButtonLabel] is provided, a secondary button will appear
+  /// in the alarm alert.
+  ///
+  /// [secondaryButtonLabel] is the text displayed on the button.
+  ///
+  /// [secondaryButtonTextColor] is an optional hex color string that sets
+  /// the text color of the secondary button.
+  ///
+  /// [secondaryButtonIcon] is an optional SF Symbol name
+  /// (e.g., `"repeat.circle"`).
+  ///
+  /// [secondaryButtonBehavior] defines what happens when the secondary
+  /// button is tapped. It must be either:
+  /// - `"countdown"` → Automatically starts a countdown using
+  ///   [countdownDurationInSeconds]
+  /// - `"custom"` → Triggers a custom intent (requires native handling)
+  ///
+  /// If [secondaryButtonLabel] is not provided, no secondary button
+  /// will be displayed.
+  ///
+  /// Countdown Configuration
+  ///
+  /// [countdownDurationInSeconds] specifies the countdown duration in seconds.
+  /// Defaults to 300 (5 minutes).
+  ///
+  /// This value is only used when `secondaryButtonBehavior` is `"countdown"`.
+  ///
+  /// [countdownTitle] is the title displayed during the countdown.
+  /// Defaults to `"Next alert in"`.
+  ///
   /// Returns a [Future<String>] that completes with the UUID of the scheduled
   /// alarm.
   ///
@@ -107,12 +139,23 @@ class FlutterAlarmkit {
     String? label,
     String? tintColor,
     String? soundPath,
+    String? secondaryButtonLabel,
+    String? secondaryButtonTextColor,
+    String? secondaryButtonIcon,
+    String? secondaryButtonBehavior,
+    int? countdownDurationInSeconds,
+    String? countdownTitle,
   }) {
     return FlutterAlarmkitPlatform.instance.scheduleOneShotAlarm(
       timestamp: timestamp,
       label: label,
       tintColor: tintColor,
       soundPath: soundPath,
+      secondaryButtonLabel: secondaryButtonLabel,
+      secondaryButtonTextColor: secondaryButtonTextColor,
+      secondaryButtonIcon: secondaryButtonIcon,
+      countdownDurationInSeconds: countdownDurationInSeconds,
+      countdownTitle: countdownTitle,
     );
   }
 

@@ -67,6 +67,12 @@ class MethodChannelFlutterAlarmkit extends FlutterAlarmkitPlatform {
     String? label,
     String? tintColor,
     String? soundPath,
+    String? secondaryButtonLabel,
+    String? secondaryButtonTextColor,
+    String? secondaryButtonIcon,
+    String? secondaryButtonBehavior,
+    int? countdownDurationInSeconds,
+    String? countdownTitle,
   }) async {
     try {
       final args = {
@@ -74,6 +80,17 @@ class MethodChannelFlutterAlarmkit extends FlutterAlarmkitPlatform {
         if (label != null) 'label': label,
         if (tintColor != null) 'tintColor': tintColor,
         if (soundPath != null) 'soundPath': soundPath,
+        if (secondaryButtonLabel != null)
+          'secondaryButtonLabel': secondaryButtonLabel,
+        if (secondaryButtonTextColor != null)
+          'secondaryButtonTextColor': secondaryButtonTextColor,
+        if (secondaryButtonIcon != null)
+          'secondaryButtonIcon': secondaryButtonIcon,
+        if (secondaryButtonBehavior != null)
+          'secondaryButtonBehavior': secondaryButtonBehavior,
+        if (countdownDurationInSeconds != null)
+          'countdownDurationInSeconds': countdownDurationInSeconds,
+        if (countdownTitle != null) 'countdownTitle': countdownTitle,
       };
 
       final alarmId = await methodChannel.invokeMethod<String>(
